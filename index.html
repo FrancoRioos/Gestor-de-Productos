@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestor de Productos | Administración</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="panel-admin">
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+                <div>
+                    <h1>Gestor</h1>
+                    <span>Panel administrativo</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MENÚ PRINCIPAL</div>
+
+            <nav class="sidebar-nav">
+
+                <button type="button"
+                    class="nav-item active"
+                    data-seccion="dashboard">
+
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Dashboard</span>
+
+                </button>
+
+                <button type="button"
+                    class="nav-item"
+                    data-seccion="inventario">
+
+                    <i class="bi bi-boxes"></i>
+                    <span>Productos</span>
+
+                </button>
+
+                <button type="button"
+                    class="nav-item"
+                    data-seccion="agregar">
+
+                    <i class="bi bi-plus-circle"></i>
+                    <span>Agregar producto</span>
+
+                </button>
+
+            
+                <button type="button"
+                    class="nav-item"
+                    data-seccion="ventas">
+
+                    <i class="bi bi-graph-up-arrow"></i>
+                    <span>Ventas y ganancias</span>
+
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <i class="bi bi-shield-check"></i>
+                <span>Área administrativa</span>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <main class="contenido-admin">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <button type="button"
+                    class="btn-menu"
+                    id="btnMenu"
+                    aria-label="Abrir o cerrar menú">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <div>
+                    <span class="topbar-label">ADMINISTRACIÓN</span>
+                    <h2 id="tituloSeccion">Dashboard</h2>
+                </div>
+
+                <div class="admin-badge">
+                    <i class="bi bi-person-circle"></i>
+                    <span>Administrador</span>
+                </div>
+
+            </header>
+
+
+            <div class="contenido-secciones">
+
+                <!-- DASHBOARD -->
+
+                <section id="seccion-dashboard" class="seccion-admin activa">
+
+                    <div class="bienvenida mb-4">
+                        <h3>Resumen general</h3>
+                        <p>Consultá el estado actual de tu inventario.</p>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-4">
+
+                            <div class="card indicador-card h-100">
+                                <div class="card-body">
+
+                                    <div class="indicador-icono icono-azul">
+                                        <i class="bi bi-box-seam"></i>
+                                    </div>
+
+                                    <p>Productos registrados</p>
+                                    <h3 id="totalProductos">0</h3>
+                                    <span>Productos en el inventario</span>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="card indicador-card h-100">
+                                <div class="card-body">
+
+                                    <div class="indicador-icono icono-verde">
+                                        <i class="bi bi-stack"></i>
+                                    </div>
+
+                                    <p>Stock total</p>
+                                    <h3 id="totalStock">0</h3>
+                                    <span>Unidades registradas</span>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <div class="card indicador-card h-100">
+                                <div class="card-body">
+
+                                    <div class="indicador-icono icono-violeta">
+                                        <i class="bi bi-cash-stack"></i>
+                                    </div>
+
+                                    <p>Valor del inventario</p>
+                                    <h3 id="valorInventario">$0</h3>
+                                    <span>Precio por cantidad disponible</span>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    
+                        <!-- PRODUCTOS CON POCO STOCK -->
+
+                        <div class="card panel-info border-0 mt-4">
+
+                            <div class="card-body p-4">
+
+                                <div class="d-flex align-items-center gap-3 mb-3">
+
+                                    <div class="indicador-icono icono-violeta">
+                                        <i class="bi bi-exclamation-triangle"></i>
+                                    </div>
+
+                                    <div>
+                                        <h4 class="h5 mb-1">Productos con poco stock</h4>
+                                        <p class="text-secondary mb-0">
+                                            Productos que necesitan reposición.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <div id="productosPocoStock">
+
+                                    <p class="text-secondary mb-0">
+                                        Cargando productos...
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    
+                            <!-- PRODUCTOS SIN EXISTENCIAS -->
+
+                            <div class="card panel-info border-0 mt-4">
+
+                                <div class="card-body p-4">
+
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+
+                                        <div class="indicador-icono" style="background: #fee2e2; color: #dc2626;">
+                                            <i class="bi bi-exclamation-octagon"></i>
+                                        </div>
+
+                                        <div>
+                                            <h4 class="h5 mb-1">Productos sin existencias</h4>
+                                            <p class="text-secondary mb-0">
+                                                Productos que necesitan reposición urgente.
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                    <div id="productosSinStock">
+
+                                        <p class="text-secondary mb-0">
+                                            Cargando productos...
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                </section>
+
+
+                <!-- INVENTARIO -->
+
+                <section id="seccion-inventario" class="seccion-admin">
+
+                    <div class="seccion-encabezado">
+
+                        <div>
+                            <h3>Inventario de productos</h3>
+                            <p>Consultá y administrá los productos registrados.</p>
+                        </div>
+
+                        <button type="button"
+                            class="btn btn-primary"
+                            data-ir-seccion="agregar">
+
+                            <i class="bi bi-plus-lg me-1"></i>
+                            Nuevo producto
+
+                        </button>
+
+                    </div>
+
+                    <div class="card panel-info border-0">
+
+                        <div class="card-body p-4">
+
+                            <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+
+                                <div>
+                                    <h4 class="h5 mb-1">Todos los productos</h4>
+                                    <p class="text-secondary small mb-0">
+                                        Buscá un producto por su nombre.
+                                    </p>
+                                </div>
+
+                                <div class="input-group buscador">
+
+                                    <span class="input-group-text">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+
+                                    <input
+                                        type="text"
+                                        id="buscar"
+                                        class="form-control"
+                                        placeholder="Buscar producto..."
+                                        aria-label="Buscar producto">
+
+                                </div>
+
+                            </div>
+
+                            
+                                <div class="d-flex flex-column flex-md-row gap-2 mb-4">
+
+                                    <button
+                                        type="button"
+                                        id="exportarInventario"
+                                        class="btn btn-outline-success">
+
+                                        <i class="bi bi-file-earmark-spreadsheet me-2"></i>
+                                        Exportar inventario
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        id="exportarBusqueda"
+                                        class="btn btn-outline-primary">
+
+                                        <i class="bi bi-download me-2"></i>
+                                        Exportar búsqueda
+                                    </button>
+
+                                    <div class="card panel-info mb-4">
+                                        <div class="card-body p-3">
+                                            <h4 class="h5 mb-2">Importar productos desde CSV</h4>
+
+                                            <p class="text-muted small">
+                                                Seleccioná un archivo CSV exportado desde el gestor
+                                                para agregar productos al inventario.
+                                            </p>
+
+                                            <form id="formularioImportarCSV">
+                                                <div class="row g-3 align-items-end">
+                                                    <div class="col-12 col-md-8">
+                                                        <label for="archivoCSV" class="form-label">
+                                                            Archivo CSV
+                                                        </label>
+
+                                                        <input
+                                                            type="file"
+                                                            id="archivoCSV"
+                                                            class="form-control"
+                                                            accept=".csv,text/csv"
+                                                            required
+                                                        >
+                                                    </div>
+
+                                                    <div class="col-12 col-md-4">
+                                                        <button
+                                                            type="submit"
+                                                            id="btnImportarCSV"
+                                                            class="btn btn-success w-100"
+                                                        >
+                                                            <i class="bi bi-upload me-1"></i>
+                                                            Importar productos
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+</div>
+
+                                </div>
+
+                            <div id="productos" class="row g-3"></div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- AGREGAR PRODUCTO -->
+
+                <section id="seccion-agregar" class="seccion-admin">
+
+                    <div class="seccion-encabezado">
+
+                        <div>
+                            <h3>Agregar producto</h3>
+                            <p>Completá los datos para registrar un producto.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="card panel-info border-0">
+
+                        <div class="card-body p-4 p-md-5">
+
+                            <div class="formulario-encabezado mb-4">
+
+                                <div class="indicador-icono icono-azul">
+                                    <i class="bi bi-box-seam"></i>
+                                </div>
+
+                                <div>
+                                    <h4 class="h5 mb-1">Datos del producto</h4>
+                                    <p class="text-secondary small mb-0">
+                                        Los campos son necesarios para registrar el artículo.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <form id="formulario">
+
+                                <div class="row g-3">
+
+                                    <div class="col-12">
+
+                                        <label for="nombre" class="form-label">
+                                            Nombre del producto
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="nombre"
+                                            class="form-control"
+                                            placeholder="Ej: Mouse Logitech"
+                                            required>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        
+                                        <div class="col-md-6">
+
+                                            <label for="costo" class="form-label">
+                                                Costo de compra
+                                            </label>
+
+                                            <div class="input-group">
+                                                <span class="input-group-text">$</span>
+
+                                                <input
+                                                    type="number"
+                                                    id="costo"
+                                                    class="form-control"
+                                                    placeholder="Ej: 8000"
+                                                    min="0"
+                                                    step="0.01"
+                                                    required>
+                                            </div>
+
+                                            <div class="form-text">
+                                                Cuánto pagaste por cada unidad.
+                                            </div>
+
+                                        </div>
+
+
+                                        <label for="precio" class="form-label">
+                                            Precio
+                                        </label>
+
+                                        <div class="input-group">
+                                            <span class="input-group-text">$</span>
+
+                                            <input
+                                                type="number"
+                                                id="precio"
+                                                class="form-control"
+                                                placeholder="Ej: 15000"
+                                                min="0.01"
+                                                step="0.01"
+                                                required>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="stock" class="form-label">
+                                            Stock
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            id="stock"
+                                            class="form-control"
+                                            placeholder="Ej: 10"
+                                            min="0"
+                                            step="1"
+                                            required>
+
+                                    </div>
+
+                                    <div class="col-12 mt-4">
+
+                                        <button
+                                            type="submit"
+                                            id="agregar"
+                                            class="btn btn-primary px-4">
+
+                                            <i class="bi bi-plus-lg me-1"></i>
+                                            Agregar producto
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                
+                <!-- VENTAS Y GANANCIAS -->
+
+                <section id="seccion-ventas" class="seccion-admin">
+
+                    <div class="seccion-encabezado">
+                        <div>
+                            <h3>Ventas y ganancias</h3>
+                            <p>Controlá tus ventas y el rendimiento de tu negocio.</p>
+                        </div>
+                    </div>
+
+                    
+                        <!-- FORMULARIO PARA REGISTRAR VENTAS -->
+                        <div class="card panel-info mb-4">
+                            <div class="card-body p-4">
+                                <h4 class="h5 mb-3">Registrar una venta</h4>
+
+                                <form id="formularioVenta">
+                                    <div class="row g-3">
+
+                                        <div class="col-12 col-md-6">
+                                            <label for="productoVenta" class="form-label">
+                                                Producto
+                                            </label>
+                                            <select id="productoVenta" class="form-select" required>
+                                                <option value="">Seleccioná un producto</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-12 col-md-3">
+                                            <label for="cantidadVenta" class="form-label">
+                                                Cantidad
+                                            </label>
+                                            <input
+                                                type="number"
+                                                id="cantidadVenta"
+                                                class="form-control"
+                                                min="1"
+                                                step="1"
+                                                value="1"
+                                                required>
+                                        </div>
+
+                                        <div class="col-12 col-md-3">
+                                            <label for="precioVenta" class="form-label">
+                                                Precio de venta por unidad
+                                            </label>
+                                            <input
+                                                type="number"
+                                                id="precioVenta"
+                                                class="form-control"
+                                                min="0.01"
+                                                step="0.01"
+                                                required>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <div class="alert alert-light border mb-0">
+                                                <div class="d-flex justify-content-between gap-3">
+                                                    <span>Total de la venta</span>
+                                                    <strong id="totalVentaEstimado">$0</strong>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between gap-3 mt-2">
+                                                    <span>Ganancia bruta estimada</span>
+                                                    <strong id="gananciaVentaEstimada">$0</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <button
+                                                type="submit"
+                                                id="guardarVenta"
+                                                class="btn btn-primary">
+                                                <i class="bi bi-check-circle me-2"></i>
+                                                Registrar venta
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <!-- FIN DEL FORMULARIO -->
+
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card indicador-card h-100">
+                                <div class="card-body">
+                                    <div class="indicador-icono icono-azul">
+                                        <i class="bi bi-cash-stack"></i>
+                                    </div>
+
+                                    <p>Total vendido</p>
+                                    <h3 id="totalVendido">$0</h3>
+                                    <span>Importe acumulado de ventas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card indicador-card h-100">
+                                <div class="card-body">
+                                    <div class="indicador-icono icono-verde">
+                                        <i class="bi bi-graph-up-arrow"></i>
+                                    </div>
+
+                                    <p>Ganancia total</p>
+                                    <h3 id="gananciaTotal">$0</h3>
+                                    <span>Ganancia bruta acumulada</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <div class="card indicador-card h-100">
+                                <div class="card-body">
+                                    <div class="indicador-icono icono-violeta">
+                                        <i class="bi bi-receipt"></i>
+                                    </div>
+
+                                    <p>Ventas registradas</p>
+                                    <h3 id="cantidadVentas">0</h3>
+                                    <span>Operaciones realizadas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="card panel-info">
+                        <div class="card-body p-4">
+
+                            <div class="seccion-encabezado mb-3">
+                                <div>
+                                    <h4 class="h5 mb-1">Historial de ventas</h4>
+                                    <p>Consultá las operaciones realizadas.</p>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-success"
+                                    id="exportarVentas">
+
+                                    <i class="bi bi-file-earmark-spreadsheet me-2"></i>
+                                    Exportar CSV
+
+                                </button>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Producto</th>
+                                            <th>Cantidad</th>
+                                            <th>Total</th>
+                                            <th>Ganancia</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="tablaVentas">
+                                        <tr>
+                                            <td colspan="5"
+                                                class="text-center text-secondary py-4">
+                                                Todavía no hay ventas registradas.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
+
+
+
