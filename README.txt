@@ -1,28 +1,33 @@
-SISTEMA DE GESTION DE PRODUCTOS
+# Gestor de Productos Beta
 
----------------------------------
+Sistema de administración de productos desarrollado como proyecto de aprendizaje y portfolio.
 
-Vas a crear una pequeña aplicación web donde puedas agregar, visualizar, buscar y eliminar productos.
+## Descripción
 
----------------------------------
+Aplicación web que permite administrar productos, controlar el stock y gestionar registros desde un panel administrativo.
 
-TECNOLOGIAS
+## Tecnologías utilizadas
 
-HTML → estructura de la página
-CSS → diseño y responsive
-JavaScript → lógica y funcionamiento
-misqli -> Guarda datos  
+- PHP
+- MySQL
+- Bootstrap 5
+- JavaScript
+- Bootstrap Icons
 
-✅ push() → agregar
-✅ forEach() → mostrar
-✅ filter() → eliminar y buscar
-✅ find() → detectar duplicados
-✅ if → validaciones
-✅ return → detener la función
-✅ function
-✅ arrays + objetos
-✅ editar productos
-✅ buscar productos
+## Funcionalidades
+
+- Registrar nuevos productos.
+- Consultar el listado de productos.
+- Editar y eliminar registros.
+- Controlar el stock disponible.
+- Visualizar indicadores generales.
+- Exportar productos a CSV.
+
+## Estado del proyecto
+
+**Beta — Proyecto de portfolio.**
+
+Desarrollado con fines de aprendizaje y demostración de conocimientos.
 
 ctrl + F5 -> Limpía el cache si la pagina no carga correctamente
 ---------------------------------
